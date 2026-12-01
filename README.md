@@ -105,5 +105,54 @@ Name class Pointer
 
 
 
+Problem 5,
 
-# mid-1-lab-extension
+if we just correct logical error in problem 4 so we just create object for every require class , we will call
+
+#include "Dynamicarray.h"
+using namespace std;
+
+int main() {
+
+    Name* nameArray[3];
+//Name class print run here
+    nameArray[0] =
+        new Name{"Certified", 'F', "Programming"};
+
+
+below we create separetly for TitleName then call it
+    TitleName* obj1 =
+        new TitleName{"Mr", "Certified", 'F', "Programming"};
+
+
+below we create separetly for FullName then call it
+
+    FullName* obj2 =
+        new FullName{"Mr", "Certified", 'F',
+                     "Programming", "Failed"};
+
+                     
+ give obj1,2 to the nameArray
+ 
+    nameArray[1] = obj1;
+    nameArray[2] = obj2;
+
+
+call print functions for all
+
+    nameArray[0]->print();
+    obj1->print();
+    obj2->print();
+
+
+delete array and objects so that we can save from momory leak
+    delete nameArray[0];
+    delete obj1;
+    delete obj2;
+
+    return 0;
+}
+
+
+
+
